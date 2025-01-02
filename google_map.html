@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Route Viewer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            text-align: center;
+        }
+        iframe {
+            margin-top: 20px;
+            width: 80%;
+            height: 500px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        input {
+            padding: 10px;
+            width: 70%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Google Maps Route Viewer</h1>
+    <p>Enter a Google Maps route link to display the map:</p>
+    <input type="text" id="routeInput" placeholder="Paste your Google Maps link here" value="https://www.google.com/maps/d/u/0/edit?mid=1TGQQqnIVo3lGXRgTDiDVpwkEgjY8Skc&ll=24.995256705320713%2C66.85486726139239&z=11">
+    <button onclick="updateRoute()">Update Route</button>
+
+    <iframe id="mapFrame" src="https://www.google.com/maps/d/u/0/edit?mid=1TGQQqnIVo3lGXRgTDiDVpwkEgjY8Skc&ll=24.995256705320713%2C66.85486726139239&z=11"></iframe>
+
+    <script>
+        function updateRoute() {
+            const routeInput = document.getElementById("routeInput").value;
+            const mapFrame = document.getElementById("mapFrame");
+            mapFrame.src = routeInput;
+        }
+    </script>
+</body>
+</html>
